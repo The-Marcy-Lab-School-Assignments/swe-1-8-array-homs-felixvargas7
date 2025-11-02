@@ -1,25 +1,16 @@
 const filterVipUsers = (users, vipUserIdsSet) => {
-  const vipUserObjects = [];
-
-  for (let i = 0; i < users.length; i++) {
-    const user = users[i];
-    if (vipUserIdsSet.has(user.id)) {
-      vipUserObjects.push(user);
-    }
+  const checkForVip = (user) => {
+    return vipUserIdsSet.has(user.id);
   }
-
-  return vipUserObjects;
+  const realVips = users.filter(checkForVip);
+  return realVips;
 };
 
 const multiplicativeAverage = (nums) => {
-  let product = 1;
-
-  for (let i = 0; i < nums.length; i++) {
-    const num = nums[i];
-    product *= num;
-  }
-
-  return product / nums.length;
+  const totalAverage = nums.reduce((accumulator, currentVal) => {
+    return accumulator * currentVal;
+  }, 1)
+  return totalAverage / nums.length;
 };
 
 module.exports = {
